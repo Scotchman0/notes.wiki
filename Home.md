@@ -7,13 +7,12 @@ I've got it sitting in my ~/bin folder but you can move it to /usr/bin and it'll
 How to use the script:
 
 1. clone this repository or copy the code to a local file directly
-2. make it executable with: sudo chmod a+x and move it to wherever you'd like to call it from
-(note that if you have it living inside ~/bin/ you'll need to export that target folder to your path with: export PATH=${PATH}:/home/username/bin
-3. create the folder: ~/bin/reference (notes will live here by default) or edit the notes script and update the $path variable to point somewhere else like ~/Desktop/my_notes/ **be sure to leave that trailing slash on the end
-4. call the applet with 'notes' 
+2. make it executable with: sudo chmod a+x and move it to wherever you'd like to call it from, or export PATH=${PATH}:/path/to/this/cloned/repo to make it executable from anywhere. (I recommend this so you can git pull updates later and it'll remain valid).
+--> you'll need to 'SET' the path by adding it to your ~/.bashrc or equivalent for permanent access otherwise export it again each restart.
+3. the script when called for the first time will create a ~/.notes.conf file with variables in it, and a folder ~/my-notes for storing data + create a single note called 'example' (which you can call with: notes example -- though be mindful it won't be there until after you run 'notes' one time)
+4. call the applet with 'notes [options] [note-name]'
 5. run 'notes -h' first so you can read the quick-use help and start writing notes with notes -n <notename>
-(can also copy whatever kind of existing .txt files you have into this directory)
-
+6. run 'notes example' so you can get a sense of usage and get started.
 
 notes uses CAT to read the contents of a note to the CLI if you offer it the name of the note you want to read:
 
@@ -31,6 +30,8 @@ notes -f ==> searches the names of your notes so you can then open them via dire
 
 notes -f exam = 
 example exam_notes exam_data example3
+
+notes -l ==> lists all note titles (eventually I'll incorporate auto-tab completion so you can just hit tab to auto-fill) - this works if you're in the same folder as your library (~/my-notes is default).
 
 you can also use grep with notes with the -g flag. To be added is specifying which note the grep comes from, but the point really is more about 'I'm seeking this string tell me where I might have written it down'
 
