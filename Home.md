@@ -26,14 +26,9 @@ Vim editor (quit vim with :wq or :q! to not save) --> you can adjust the editor 
 
 you can also do two types of query with notes:
 
-notes -f ==> searches the names of your notes so you can then open them via direct name, searches on string best fit, so if you apply leading characters it'll provide all matches:
+notes -l ==> lists all note titles. (tab completion is functional now if enabled during first time setup or by following steps in the README.MD file - however, the tab completion list is only refreshed each time the shell launches, so notes -l is useful to list all note names if you create a bunch of new ones during the same session. I'm working on how to have 'notes -l' refresh the tab-completion list but so far it seems pretty centered on refreshing whenever you re-launch your shell session). This is a known bug/feature of how 'complete -W' works.
 
-notes -f exam = 
-example exam_notes exam_data example3
-
-notes -l ==> lists all note titles (eventually I'll incorporate auto-tab completion so you can just hit tab to auto-fill) - this works if you're in the same folder as your library (~/my-notes is default).
-
-you can also use grep with notes with the -g flag. To be added is specifying which note the grep comes from, but the point really is more about 'I'm seeking this string tell me where I might have written it down'
+you can also use grep with notes with the -g flag. To be added is specifying which note the grep comes from, but the point really is more about 'I'm seeking this string tell me what I might have written about it without showing the whole note' - by default appends + 2 additional lines after successful match. Most useful if you have a larger note with a number of entries
 
 notes -g "hey" 
 >> "hey cool!"
